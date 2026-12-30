@@ -26,13 +26,24 @@ export default function ProfileEditor() {
     : profiles[currentCorner]
 
   // ========================================================
+  // AUTO SCALE
+  // ========================================================
+
+  const maxRadius =
+    Math.max(
+      innerRadius + 1,
+
+      ...profile.map((p) => p.r)
+    ) * 1.15
+
+  // ========================================================
   // SCALE
   // ========================================================
 
   const xScale = (r: number) => {
     return (
       PADDING +
-      (r / 25) *
+      (r / maxRadius) *
         (WIDTH - 2 * PADDING)
     )
   }
@@ -50,7 +61,7 @@ export default function ProfileEditor() {
     return (
       ((x - PADDING) /
         (WIDTH - 2 * PADDING)) *
-      25
+      maxRadius
     )
   }
 
@@ -101,6 +112,7 @@ export default function ProfileEditor() {
       )
 
       const x = xScale(r)
+
       const y = yScale(z)
 
       if (i === 0) {
@@ -115,6 +127,7 @@ export default function ProfileEditor() {
     profile,
     height,
     innerRadius,
+    maxRadius,
   ])
 
   // ========================================================
@@ -205,6 +218,7 @@ export default function ProfileEditor() {
     }
 
     // mouse move
+
     const mouseMove = (
       ev: MouseEvent
     ) => {
@@ -227,6 +241,7 @@ export default function ProfileEditor() {
     }
 
     // touch move
+
     const touchMove = (
       ev: TouchEvent
     ) => {
@@ -333,7 +348,6 @@ export default function ProfileEditor() {
       Math.min(height, z)
     )
 
-    // avoid endpoints
     if (z <= 0 || z >= height)
       return
 
@@ -370,7 +384,6 @@ export default function ProfileEditor() {
       return
     }
 
-    // protect endpoints
     if (
       index === 0 ||
       index === profile.length - 1
@@ -410,39 +423,84 @@ export default function ProfileEditor() {
         handleSvgClick
       }
     >
-      {/* ============================================= */}
-      {/* GRID */}
-      {/* ============================================= */}
+      {/* GRID + X LABELS */}
 
-      {[0, 5, 10, 15, 20, 25].map(
-        (r) => (
-          <line
-            key={r}
-            x1={xScale(r)}
-            x2={xScale(r)}
-            y1={PADDING}
-            y2={HEIGHT - PADDING}
-            stroke="#333"
-          />
-        )
+      {Array.from(
+        { length: 6 },
+        (_, i) => {
+          const r =
+            (i / 5) *
+            maxRadius
+
+          return (
+            <g key={r}>
+              <line
+                x1={xScale(r)}
+                x2={xScale(r)}
+                y1={PADDING}
+                y2={
+                  HEIGHT -
+                  PADDING
+                }
+                stroke="#333"
+              />
+
+              <text
+                x={xScale(r)}
+                y={
+                  HEIGHT -
+                  PADDING +
+                  20
+                }
+                fill="#888"
+                fontSize={12}
+                textAnchor="middle"
+              >
+                {r.toFixed(1)}
+              </text>
+            </g>
+          )
+        }
       )}
 
-      {[0, 25, 50, 75, 100, 125, 150].map(
-        (z) => (
-          <line
-            key={z}
-            x1={PADDING}
-            x2={WIDTH - PADDING}
-            y1={yScale(z)}
-            y2={yScale(z)}
-            stroke="#333"
-          />
-        )
+      {/* GRID + Y LABELS */}
+
+      {Array.from(
+        { length: 7 },
+        (_, i) => {
+          const z =
+            (i / 6) * height
+
+          return (
+            <g key={z}>
+              <line
+                x1={PADDING}
+                x2={
+                  WIDTH -
+                  PADDING
+                }
+                y1={yScale(z)}
+                y2={yScale(z)}
+                stroke="#333"
+              />
+
+              <text
+                x={PADDING - 10}
+                y={
+                  yScale(z) + 4
+                }
+                fill="#888"
+                fontSize={12}
+                textAnchor="end"
+              >
+                {z.toFixed(0)}
+              </text>
+            </g>
+          )
+        }
       )}
 
-      {/* ============================================= */}
       {/* INNER RADIUS */}
-      {/* ============================================= */}
 
       <line
         x1={xScale(innerRadius)}
@@ -453,9 +511,7 @@ export default function ProfileEditor() {
         strokeDasharray="5 5"
       />
 
-      {/* ============================================= */}
       {/* SPLINE */}
-      {/* ============================================= */}
 
       <path
         d={pathData}
@@ -464,13 +520,12 @@ export default function ProfileEditor() {
         strokeWidth={3}
       />
 
-      {/* ============================================= */}
       {/* POINTS */}
-      {/* ============================================= */}
 
       {profile.map((p, i) => (
         <g key={i}>
           {/* invisible touch area */}
+
           <circle
             cx={xScale(p.r)}
             cy={yScale(p.z)}
@@ -488,6 +543,7 @@ export default function ProfileEditor() {
           />
 
           {/* visible point */}
+
           <circle
             cx={xScale(p.r)}
             cy={yScale(p.z)}
@@ -498,9 +554,7 @@ export default function ProfileEditor() {
         </g>
       ))}
 
-      {/* ============================================= */}
       {/* AXES */}
-      {/* ============================================= */}
 
       <line
         x1={PADDING}
@@ -518,9 +572,30 @@ export default function ProfileEditor() {
         stroke="white"
       />
 
-      {/* ============================================= */}
+      {/* AXIS LABELS */}
+
+      <text
+        x={WIDTH / 2}
+        y={HEIGHT - 10}
+        fill="#aaa"
+        fontSize={14}
+        textAnchor="middle"
+      >
+        Radius r [cm]
+      </text>
+
+      <text
+        x={20}
+        y={HEIGHT / 2}
+        fill="#aaa"
+        fontSize={14}
+        textAnchor="middle"
+        transform={`rotate(-90 20 ${HEIGHT / 2})`}
+      >
+        Height z [cm]
+      </text>
+
       {/* MODE DISPLAY */}
-      {/* ============================================= */}
 
       <text
         x={20}

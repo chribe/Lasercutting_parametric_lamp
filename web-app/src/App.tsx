@@ -115,9 +115,7 @@ function App() {
           Parametric Lamp
         </h2>
 
-        {/* ============================================= */}
         {/* INTERACTION MODES */}
-        {/* ============================================= */}
 
         <div
           style={{
@@ -162,9 +160,7 @@ function App() {
           </ModeButton>
         </div>
 
-        {/* ============================================= */}
         {/* GEOMETRY */}
-        {/* ============================================= */}
 
         <label style={labelStyle}>
           <span>Corners</span>
@@ -186,8 +182,6 @@ function App() {
             style={inputStyle}
           />
         </label>
-
-        {/* CURRENT CORNER */}
 
         {!symmetry && (
           <label
@@ -216,8 +210,6 @@ function App() {
           </label>
         )}
 
-        {/* HEIGHT */}
-
         <label style={labelStyle}>
           <span>Height</span>
 
@@ -236,8 +228,6 @@ function App() {
             style={inputStyle}
           />
         </label>
-
-        {/* INNER RADIUS */}
 
         <label style={labelStyle}>
           <span>
@@ -260,8 +250,6 @@ function App() {
           />
         </label>
 
-        {/* LAYERS */}
-
         <label style={labelStyle}>
           <span>Layers</span>
 
@@ -280,8 +268,6 @@ function App() {
             style={inputStyle}
           />
         </label>
-
-        {/* SUPPORTS */}
 
         <label style={labelStyle}>
           <span>Supports</span>
@@ -326,9 +312,7 @@ function App() {
           Rotational Symmetry
         </label>
 
-        {/* ============================================= */}
         {/* LASER CUTTER */}
-        {/* ============================================= */}
 
         <div
           style={{
@@ -344,7 +328,8 @@ function App() {
               opacity: 0.8,
             }}
           >
-            Laser Cutter Size (cm)
+            Laser Cutter Size
+            (cm)
           </div>
 
           <label style={labelStyle}>
@@ -386,9 +371,7 @@ function App() {
           </label>
         </div>
 
-        {/* ============================================= */}
         {/* VISUALIZATION */}
-        {/* ============================================= */}
 
         <div
           style={{
@@ -467,9 +450,7 @@ function App() {
           </label>
         </div>
 
-        {/* ============================================= */}
         {/* EXPORT */}
-        {/* ============================================= */}
 
         <div
           style={{
@@ -506,27 +487,6 @@ function App() {
           Export SVG ZIP
         </button>
 
-        {/* ============================================= */}
-        {/* LASER WARNING */}
-        {/* ============================================= */}
-
-        {exceedsLaser && (
-          <div
-            style={{
-              padding: '12px',
-              background: '#992222',
-              borderRadius: '8px',
-              color: 'white',
-              fontWeight: 'bold',
-              fontSize: '14px',
-            }}
-          >
-            Warning:
-            Layer size exceeds
-            laser cutter dimensions.
-          </div>
-        )}
-
         {/* SPACER */}
 
         <div style={{ flex: 1 }} />
@@ -552,34 +512,66 @@ function App() {
         style={{
           flex: 1,
           display: 'flex',
+          flexDirection: 'column',
         }}
       >
-        {/* 2D */}
+        {/* WARNING */}
+
+        {exceedsLaser && (
+          <div
+            style={{
+              padding: '12px',
+              background: '#992222',
+              color: 'white',
+              fontWeight: 'bold',
+              textAlign: 'center',
+              borderBottom:
+                '1px solid #444',
+            }}
+          >
+            Warning:
+            Layer size exceeds laser
+            cutter dimensions.
+          </div>
+        )}
+
+        {/* CONTENT */}
 
         <div
           style={{
             flex: 1,
-            borderRight:
-              '1px solid #444',
             display: 'flex',
-            justifyContent:
-              'center',
-            alignItems: 'center',
-            background: '#202020',
           }}
         >
-          <ProfileEditor />
-        </div>
+          {/* 2D */}
 
-        {/* 3D */}
+          <div
+            style={{
+              flex: 1,
+              borderRight:
+                '1px solid #444',
+              display: 'flex',
+              justifyContent:
+                'center',
+              alignItems: 'center',
+              background:
+                '#202020',
+            }}
+          >
+            <ProfileEditor />
+          </div>
 
-        <div
-          style={{
-            flex: 1,
-            background: '#181818',
-          }}
-        >
-          <ThreeView />
+          {/* 3D */}
+
+          <div
+            style={{
+              flex: 1,
+              background:
+                '#181818',
+            }}
+          >
+            <ThreeView />
+          </div>
         </div>
       </div>
     </div>
