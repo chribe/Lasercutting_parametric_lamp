@@ -11,7 +11,10 @@ export type InteractionMode =
   | 'delete'
 
 type LampStore = {
-  // geometry
+  // ======================================================
+  // GEOMETRY
+  // ======================================================
+
   corners: number
 
   currentCorner: number
@@ -26,20 +29,40 @@ type LampStore = {
 
   symmetry: boolean
 
-  // visualization
+  // ======================================================
+  // LASER CUTTER
+  // ======================================================
+
+  laserWidth: number
+
+  laserHeight: number
+
+  // ======================================================
+  // VISUALIZATION
+  // ======================================================
+
   showSurface: boolean
 
   showRings: boolean
 
   showVerticals: boolean
 
-  // interaction
+  // ======================================================
+  // INTERACTION
+  // ======================================================
+
   interactionMode: InteractionMode
 
-  // profiles
+  // ======================================================
+  // PROFILES
+  // ======================================================
+
   profiles: Point[][]
 
-  // setters
+  // ======================================================
+  // SETTERS
+  // ======================================================
+
   setCorners: (v: number) => void
 
   setCurrentCorner: (
@@ -60,6 +83,14 @@ type LampStore = {
 
   setSymmetry: (
     v: boolean
+  ) => void
+
+  setLaserWidth: (
+    v: number
+  ) => void
+
+  setLaserHeight: (
+    v: number
   ) => void
 
   setShowSurface: (
@@ -131,6 +162,12 @@ export const useLampStore =
       supports: 3,
 
       symmetry: false,
+
+      // laser cutter
+
+      laserWidth: 30,
+
+      laserHeight: 40,
 
       // visualization
 
@@ -220,6 +257,16 @@ export const useLampStore =
       setSymmetry: (v) =>
         set({
           symmetry: v,
+        }),
+
+      setLaserWidth: (v) =>
+        set({
+          laserWidth: v,
+        }),
+
+      setLaserHeight: (v) =>
+        set({
+          laserHeight: v,
         }),
 
       // visualization setters

@@ -28,11 +28,16 @@ function App() {
 
     symmetry,
 
+    laserWidth,
+    laserHeight,
+
     interactionMode,
 
     showSurface,
     showRings,
     showVerticals,
+
+    profiles,
   } = useLampStore()
 
   // ========================================================
@@ -46,6 +51,25 @@ function App() {
       .getState()
       .setInteractionMode(mode)
   }
+
+  // ========================================================
+  // LASER WARNING
+  // ========================================================
+
+  const maxPlateRadius =
+    Math.max(
+      ...profiles.flatMap(
+        (profile) =>
+          profile.map((p) => p.r)
+      )
+    )
+
+  const plateDiameter =
+    maxPlateRadius * 2
+
+  const exceedsLaser =
+    plateDiameter > laserWidth ||
+    plateDiameter > laserHeight
 
   // ========================================================
   // RENDER
@@ -80,9 +104,7 @@ function App() {
           overflowY: 'auto',
         }}
       >
-        {/* ============================================= */}
         {/* TITLE */}
-        {/* ============================================= */}
 
         <h2
           style={{
@@ -165,9 +187,7 @@ function App() {
           />
         </label>
 
-        {/* ============================================= */}
         {/* CURRENT CORNER */}
-        {/* ============================================= */}
 
         {!symmetry && (
           <label
@@ -196,9 +216,7 @@ function App() {
           </label>
         )}
 
-        {/* ============================================= */}
         {/* HEIGHT */}
-        {/* ============================================= */}
 
         <label style={labelStyle}>
           <span>Height</span>
@@ -219,9 +237,7 @@ function App() {
           />
         </label>
 
-        {/* ============================================= */}
         {/* INNER RADIUS */}
-        {/* ============================================= */}
 
         <label style={labelStyle}>
           <span>
@@ -244,9 +260,7 @@ function App() {
           />
         </label>
 
-        {/* ============================================= */}
         {/* LAYERS */}
-        {/* ============================================= */}
 
         <label style={labelStyle}>
           <span>Layers</span>
@@ -267,9 +281,7 @@ function App() {
           />
         </label>
 
-        {/* ============================================= */}
         {/* SUPPORTS */}
-        {/* ============================================= */}
 
         <label style={labelStyle}>
           <span>Supports</span>
@@ -290,9 +302,7 @@ function App() {
           />
         </label>
 
-        {/* ============================================= */}
         {/* ROTATIONAL SYMMETRY */}
-        {/* ============================================= */}
 
         <label
           style={{
@@ -315,6 +325,66 @@ function App() {
 
           Rotational Symmetry
         </label>
+
+        {/* ============================================= */}
+        {/* LASER CUTTER */}
+        {/* ============================================= */}
+
+        <div
+          style={{
+            marginTop: '12px',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '8px',
+          }}
+        >
+          <div
+            style={{
+              fontSize: '14px',
+              opacity: 0.8,
+            }}
+          >
+            Laser Cutter Size (cm)
+          </div>
+
+          <label style={labelStyle}>
+            <span>Width X</span>
+
+            <input
+              type="number"
+              value={laserWidth}
+              onChange={(e) =>
+                useLampStore
+                  .getState()
+                  .setLaserWidth(
+                    Number(
+                      e.target.value
+                    )
+                  )
+              }
+              style={inputStyle}
+            />
+          </label>
+
+          <label style={labelStyle}>
+            <span>Height Y</span>
+
+            <input
+              type="number"
+              value={laserHeight}
+              onChange={(e) =>
+                useLampStore
+                  .getState()
+                  .setLaserHeight(
+                    Number(
+                      e.target.value
+                    )
+                  )
+              }
+              style={inputStyle}
+            />
+          </label>
+        </div>
 
         {/* ============================================= */}
         {/* VISUALIZATION */}
@@ -398,7 +468,7 @@ function App() {
         </div>
 
         {/* ============================================= */}
-        {/* SAVE / LOAD */}
+        {/* EXPORT */}
         {/* ============================================= */}
 
         <div
@@ -437,14 +507,31 @@ function App() {
         </button>
 
         {/* ============================================= */}
-        {/* SPACER */}
+        {/* LASER WARNING */}
         {/* ============================================= */}
+
+        {exceedsLaser && (
+          <div
+            style={{
+              padding: '12px',
+              background: '#992222',
+              borderRadius: '8px',
+              color: 'white',
+              fontWeight: 'bold',
+              fontSize: '14px',
+            }}
+          >
+            Warning:
+            Layer size exceeds
+            laser cutter dimensions.
+          </div>
+        )}
+
+        {/* SPACER */}
 
         <div style={{ flex: 1 }} />
 
-        {/* ============================================= */}
         {/* FOOTER */}
-        {/* ============================================= */}
 
         <div
           style={{
@@ -467,9 +554,7 @@ function App() {
           display: 'flex',
         }}
       >
-        {/* ============================================= */}
-        {/* 2D EDITOR */}
-        {/* ============================================= */}
+        {/* 2D */}
 
         <div
           style={{
@@ -486,9 +571,7 @@ function App() {
           <ProfileEditor />
         </div>
 
-        {/* ============================================= */}
-        {/* 3D VIEW */}
-        {/* ============================================= */}
+        {/* 3D */}
 
         <div
           style={{
